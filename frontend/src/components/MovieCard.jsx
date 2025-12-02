@@ -1,0 +1,79 @@
+import React from 'react';
+import { Play, Info, Heart, Plus } from 'lucide-react';
+import { Button } from './ui/button';
+import { Badge } from './ui/badge';
+
+const MovieCard = ({ item, type = 'movie' }) => {
+  const posterUrl = item.poster_path 
+    ? `https://image.tmdb.org/t/p/w342${item.poster_path}` 
+    : '/placeholder.jpg';
+
+  const title = item.title || item.name;
+  const year = item.release_date || item.first_air_date;
+  const rating = item.vote_average?.toFixed(1) || '0.0';
+
+  return (
+    <div className="group relative">
+      <a href={`/${type}/${item.id}`}>
+        <div className="relative aspect-poster">
+          <div className="relative size-full">
+            <img
+              className="size-full rounded-md border bg-muted object-cover"
+              src={posterUrl}
+              alt={title}
+              loading="lazy"
+              decoding="async"
+              style={{ objectFit: 'cover', width: '100%', height: '100%', position: 'absolute', top: 0, left: 0 }}
+            />
+          </div>
+
+          {/* Hover Overlay */}
+          <div className="overlay">
+            <div className="p-2 md:p-6">
+              <Badge className="flex items-center gap-1 mb-2">
+                {rating}
+              </Badge>
+              <h2 className="line-clamp-1 text-sm font-medium md:text-lg">{title}</h2>
+              <p className="line-clamp-3 text-xs text-muted-foreground md:text-base">{year}</p>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      {/* Center Action Buttons */}
+      <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+        <div className="pointer-events-auto opacity-100 transition-opacity duration-200 ease-out md:opacity-0 md:group-hover:opacity-100">
+          <div className="flex items-center gap-2">
+            <a
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 h-9 px-3 rounded-full bg-white/10 text-white/95 backdrop-blur-sm border border-white/10 hover:bg-white/15 transition-colors duration-200"
+              href={`/watch/${type}/${item.id}`}
+            >
+              <span className="inline-flex items-center gap-1">
+                <Play className="size-4" />
+                Watch
+              </span>
+            </a>
+            <a
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border hover:text-accent-foreground h-9 px-3 rounded-full bg-white/5 text-white/95 border-white/10 backdrop-blur-sm hover:bg-white/10 transition-colors duration-200"
+              href={`/${type}/${item.id}`}
+            >
+              <Info className="size-4" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Top Right Action Buttons */}
+      <div className="flex gap-2 absolute right-2 top-2 opacity-100 md:opacity-0 md:transition-opacity md:group-hover:opacity-100">
+        <Button variant="outline" size="icon" className="size-8 p-0">
+          <Heart className="size-4" />
+        </Button>
+        <Button variant="outline" size="icon" className="size-8 p-0">
+          <Plus className="size-4" />
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+export default MovieCard;
