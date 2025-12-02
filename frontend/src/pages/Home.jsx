@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import HeroSection from '../components/HeroSection';
 import MovieCarousel from '../components/MovieCarousel';
 import FeaturedCard from '../components/FeaturedCard';
+import TVCarousel from '../components/TVCarousel';
 import { 
   trendingMovie, 
   trendingMovies, 
