@@ -105,10 +105,9 @@ const Home = () => {
             </div>
 
             {/* Trending TV Shows Section */}
-            <MovieCarousel 
+            <TVCarousel 
               title="Trending TV Shows"
               items={trendingTVShows}
-              type="tv"
               exploreLink="/trending/tv"
             />
 
