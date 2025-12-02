@@ -67,14 +67,7 @@ const Home = () => {
             <section aria-labelledby="game-section-heading">
               <h2 id="game-section-heading" className="sr-only">Interactive Game</h2>
               <a className="group block" target="_blank" rel="noopener noreferrer" href="/game">
-                <div className="relative h-[200px] overflow-hidden rounded-lg md:h-[300px]">
-                  <img
-                    src="/video_cover.jpg"
-                    alt="Cinevo - The Race Game"
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    loading="lazy"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', top: 0, left: 0 }}
-                  />
+                <div className="relative h-[200px] overflow-hidden rounded-lg md:h-[300px] bg-gradient-to-r from-slate-900 via-purple-900 to-slate-900">
                   <div className="absolute inset-0 bg-black/40 transition-colors group-hover:bg-black/30"></div>
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center text-white">
